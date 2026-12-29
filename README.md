@@ -86,10 +86,20 @@ Created a database named `employee` and selected it using the `USE` command. Cre
 - Defined `department_id` as the Primary Key to uniquely identify each department.
 - Used `VARCHAR(100)` with the `NOT NULL` constraint for `department_name` to ensure that department names are provided.
 
+CREATE TABLE Departments (
+    department_id INT PRIMARY KEY,
+    department_name VARCHAR(100) NOT NULL
+);
+
 **2. Location Table**
 - Created the `Location` table to store location-related information.
 - Defined `location_id` as the Primary Key to uniquely identify each location.
 - Used `VARCHAR(30)` with the `NOT NULL` constraint for the `location` column.
+
+CREATE TABLE Location (
+    location_id INT PRIMARY KEY,
+    location VARCHAR(30) NOT NULL
+);
 
 **3. Employees Table**
 - Created the `Employees` table to store employee details.
@@ -98,16 +108,6 @@ Created a database named `employee` and selected it using the `USE` command. Cre
 - Used the `ENUM` data type for the `gender` column to restrict values to 'M' or 'F'.
 - Used `DECIMAL(10,2)` for the `salary` column to store salary values with two decimal places.
 - Established Foreign Key relationships using `department_id` and `location_id` to link the `Employees` table with the `Departments` and `Location` tables, respectively.
-
-CREATE TABLE Departments (
-    department_id INT PRIMARY KEY,
-    department_name VARCHAR(100) NOT NULL
-);
-
-CREATE TABLE Location (
-    location_id INT PRIMARY KEY,
-    location VARCHAR(30) NOT NULL
-);
 
 CREATE TABLE Employees (
     employee_id INT PRIMARY KEY,
@@ -220,7 +220,7 @@ TRUNCATE TABLE Employees;
 DROP Command:
 
 The DROP command is used to permanently delete database objects, such as tables and databases, including their structures and stored data.
-5.1. Drop the Employees table
+4.5.1. Drop the Employees table
 
 DROP TABLE Employees;
 
@@ -228,21 +228,15 @@ Explanation:
 - DROP TABLE – Permanently deletes an existing table.
 - Employees – Specifies the table to be deleted.
 
-5.2. Drop the employee database
+4.5.2. Drop the employee database
 DROP DATABASE employee;
 
 Explanation:
 - DROP DATABASE – Permanently deletes an existing database along with all its tables and objects.
 - employee – Specifies the database to be deleted.
 
-### v) Database & Table Dropping (DROP)
-Used the `DROP` command to permanently delete database objects.
-- **Table Dropping:** Used `DROP TABLE` to permanently delete the `Employees` table, including its structure and stored data.
-- **Database Dropping:** Used `DROP DATABASE` to permanently delete the `employee` database along with its tables and other objects.
-**Verification:** Used the `SHOW DATABASES` and `SHOW TABLES` commands to verify the deletion.
-
-## 5 Constraints:
-### 5.1. Database Recreation
+## 5. Constraints
+### 5.1 Database Recreation
 
 Used the `DROP DATABASE IF EXISTS` command to delete the existing `employee` database, if present, and recreated it using the `CREATE DATABASE` command.
 Used the `USE` command to select the newly created database before creating the tables with the required constraints.
@@ -260,7 +254,7 @@ Explanation:
 
 Dropped the existing `employee` database, if present, and recreated it using the `CREATE DATABASE` command. Selected the newly created database using the `USE` command before creating the tables with the required constraints.
 
-### 5.2) Departments Table
+### 5.2 Departments Table
 
 Created the `Departments` table with the following constraints:
 
@@ -268,7 +262,12 @@ Created the `Departments` table with the following constraints:
 - **NOT NULL:** Applied to `department_name` to prevent NULL values.
 - **UNIQUE:** Applied to `department_name` to prevent duplicate department names.
 
-### 5.3) Location Table
+CREATE TABLE Departments (
+    department_id INT PRIMARY KEY,
+    department_name VARCHAR(100) NOT NULL UNIQUE
+);
+
+### 5.3 Location Table
 
 Created the `Location` table with the following constraints:
 
@@ -277,7 +276,12 @@ Created the `Location` table with the following constraints:
 - **NOT NULL:** Applied to `location` to prevent NULL values.
 - **UNIQUE:** Applied to `location` to prevent duplicate location entries.
 
-### 5.4) Employees Table
+CREATE TABLE Location (
+    location_id INT PRIMARY KEY AUTO_INCREMENT,
+    location VARCHAR(30) NOT NULL UNIQUE
+);
+
+### 5.4 Employees Table
 
 Created the `Employees` table with the following constraints:
 
@@ -288,6 +292,22 @@ Created the `Employees` table with the following constraints:
 - **DEFAULT:** Applied to `hire_date` to automatically assign the current date when no date is specified.
 - **FOREIGN KEY:** Applied to `department_id` to establish a relationship with the `Departments` table.
 - **FOREIGN KEY:** Applied to `location_id` to establish a relationship with the `Location` table.
+
+CREATE TABLE Employees (
+    employee_id INT PRIMARY KEY,
+    employee_name VARCHAR(50) NOT NULL,
+    gender ENUM('M','F'),
+    age INT CHECK (age >= 18),
+    hire_date DATE DEFAULT (CURRENT_DATE),
+    designation VARCHAR(100),
+    department_id INT,
+    location_id INT,
+    salary DECIMAL(10,2),
+    FOREIGN KEY (department_id)
+        REFERENCES Departments(department_id),
+    FOREIGN KEY (location_id)
+        REFERENCES Location(location_id)
+);
 
 **Verification:** Used the `DESC` command to inspect the table structures and verify the constraints applied.
 
