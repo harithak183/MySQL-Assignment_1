@@ -75,20 +75,11 @@ The SQL queries are organized according to the assignment requirements:
    - Location Table Constraints
    - Employees Table Constraints
 
-## 5. Key Learnings
+## 4. DDL Commands
 
-- Understanding SQL and MySQL fundamentals.
-- Working with DDL commands to manage database structures.
-- Applying constraints to maintain data integrity.
-- Creating primary key and foreign key relationships.
-- Understanding the importance of database schema design.
+### 4.1) Table Creation (CREATE)
 
-
-## 1. DDL Commands
-
-### i) Table Creation (CREATE)
-
-Created a database named `employees` and selected it using the `USE` command. Created the following three tables based on the Employee Database schema:
+Created a database named `employee` and selected it using the `USE` command. Created the following three tables based on the Employee Database schema:
 
 **1. Departments Table**
 - Created the `Departments` table to store department-related information.
@@ -108,12 +99,38 @@ Created a database named `employees` and selected it using the `USE` command. Cr
 - Used `DECIMAL(10,2)` for the `salary` column to store salary values with two decimal places.
 - Established Foreign Key relationships using `department_id` and `location_id` to link the `Employees` table with the `Departments` and `Location` tables, respectively.
 
+CREATE TABLE Departments (
+    department_id INT PRIMARY KEY,
+    department_name VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE Location (
+    location_id INT PRIMARY KEY,
+    location VARCHAR(30) NOT NULL
+);
+
+CREATE TABLE Employees (
+    employee_id INT PRIMARY KEY,
+    employee_name VARCHAR(50) NOT NULL,
+    gender ENUM('M','F'),
+    age INT,
+    hire_date DATE,
+    designation VARCHAR(100),
+    department_id INT,
+    FOREIGN KEY (department_id)
+        REFERENCES Departments(department_id),
+    location_id INT,
+    FOREIGN KEY (location_id)
+        REFERENCES Location(location_id),
+    salary DECIMAL(10,2)
+);
+
 **Verification:**
 - Used the `SHOW TABLES` command to verify the creation of all three tables.
 - Used the `DESC` command to inspect the structure of each table.
 
 
-## 2. Table Alteration (ALTER):
+## 4.2. Table Alteration (ALTER):
 The ALTER TABLE command is used to modify the structure of an existing table, such as adding, modifying, dropping, or renaming columns without deleting the table or its existing records.
 
 ⦿ Add a new column named "email" to the Employees table to store employee email addresses.
@@ -168,10 +185,10 @@ Explanation :
 - hire_date – Specifies the existing column name.
 - TO date_of_joining – Assigns the new column name.
 
-3. Table Renaming (RENAME)
+### 4.3. Table Renaming (RENAME)
 The RENAME TABLE command is used to change the name of an existing table without changing its structure or stored data.
 
-3.1. Rename Departments to Departments_Info
+#### 4.3.1 Rename Departments to Departments_Info
 
 RENAME TABLE Departments TO Departments_Info;
 
@@ -180,8 +197,7 @@ Explanation:
 - Departments – Specifies the existing table name.
 - TO Departments_Info – Assigns the new table name.
 
-3.2
-⦿ Rename the "Location" table to "Locations".
+#### 4.3.2 Rename Location to Location
 RENAME TABLE Location TO Locations;
 
 Explanation:
@@ -189,7 +205,7 @@ Explanation:
 - Location – Specifies the existing table name.
 - TO Locations – Assigns the new table name.
 
-  ### 4) Table Truncation (TRUNCATE)
+  ### 4.4) Table Truncation (TRUNCATE)
   
 The TRUNCATE command is used to remove all records from an existing table while retaining its table structure, including its columns and constraints.
 Used the `TRUNCATE TABLE` command to remove all records from the `Employees` table while retaining its structure, including columns and constraints.
@@ -200,7 +216,7 @@ TRUNCATE TABLE Employees;
 
 **Verification:** Used the `SELECT * FROM Employees` statement to verify that the table contains no records after truncation.
 
-5. Database & Table Dropping (DROP)
+### 4.5). Database & Table Dropping (DROP)
 DROP Command:
 
 The DROP command is used to permanently delete database objects, such as tables and databases, including their structures and stored data.
@@ -225,8 +241,8 @@ Used the `DROP` command to permanently delete database objects.
 - **Database Dropping:** Used `DROP DATABASE` to permanently delete the `employee` database along with its tables and other objects.
 **Verification:** Used the `SHOW DATABASES` and `SHOW TABLES` commands to verify the deletion.
 
-## 6 Constraints:
-### 6.1. Database Recreation
+## 5 Constraints:
+### 5.1. Database Recreation
 
 Used the `DROP DATABASE IF EXISTS` command to delete the existing `employee` database, if present, and recreated it using the `CREATE DATABASE` command.
 Used the `USE` command to select the newly created database before creating the tables with the required constraints.
@@ -244,7 +260,7 @@ Explanation:
 
 Dropped the existing `employee` database, if present, and recreated it using the `CREATE DATABASE` command. Selected the newly created database using the `USE` command before creating the tables with the required constraints.
 
-### i) Departments Table
+### 5.2) Departments Table
 
 Created the `Departments` table with the following constraints:
 
@@ -252,7 +268,7 @@ Created the `Departments` table with the following constraints:
 - **NOT NULL:** Applied to `department_name` to prevent NULL values.
 - **UNIQUE:** Applied to `department_name` to prevent duplicate department names.
 
-### ii) Location Table
+### 5.3) Location Table
 
 Created the `Location` table with the following constraints:
 
@@ -261,7 +277,7 @@ Created the `Location` table with the following constraints:
 - **NOT NULL:** Applied to `location` to prevent NULL values.
 - **UNIQUE:** Applied to `location` to prevent duplicate location entries.
 
-### iii) Employees Table
+### 5.4) Employees Table
 
 Created the `Employees` table with the following constraints:
 
@@ -274,3 +290,11 @@ Created the `Employees` table with the following constraints:
 - **FOREIGN KEY:** Applied to `location_id` to establish a relationship with the `Location` table.
 
 **Verification:** Used the `DESC` command to inspect the table structures and verify the constraints applied.
+
+## 7. Key Learnings
+
+- Understanding SQL and MySQL fundamentals.
+- Working with DDL commands to manage database structures.
+- Applying constraints to maintain data integrity.
+- Creating primary key and foreign key relationships.
+- Understanding the importance of database schema design.
