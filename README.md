@@ -58,23 +58,6 @@ The assignment uses an Employee Database consisting of three tables:
 - **Location** – Stores location-related information.
 - **Employees** – Stores employee details and references the Departments and Location tables.
 
-## 4. SQL Implementation
-
-The SQL queries are organized according to the assignment requirements:
-
-1. DDL Commands
-   - Table Creation
-   - Table Alteration
-   - Table Renaming
-   - Table Truncation
-   - Database and Table Dropping
-
-2. Constraints
-   - Database Recreation
-   - Departments Table Constraints
-   - Location Table Constraints
-   - Employees Table Constraints
-
 ## 4. DDL Commands
 
 ### 4.1) Table Creation (CREATE)
@@ -86,20 +69,24 @@ Created a database named `employee` and selected it using the `USE` command. Cre
 - Defined `department_id` as the Primary Key to uniquely identify each department.
 - Used `VARCHAR(100)` with the `NOT NULL` constraint for `department_name` to ensure that department names are provided.
 
+```sql
 CREATE TABLE Departments (
     department_id INT PRIMARY KEY,
     department_name VARCHAR(100) NOT NULL
 );
+```
 
 **2. Location Table**
 - Created the `Location` table to store location-related information.
 - Defined `location_id` as the Primary Key to uniquely identify each location.
 - Used `VARCHAR(30)` with the `NOT NULL` constraint for the `location` column.
 
+```sql
 CREATE TABLE Location (
     location_id INT PRIMARY KEY,
     location VARCHAR(30) NOT NULL
 );
+```
 
 **3. Employees Table**
 - Created the `Employees` table to store employee details.
@@ -109,6 +96,7 @@ CREATE TABLE Location (
 - Used `DECIMAL(10,2)` for the `salary` column to store salary values with two decimal places.
 - Established Foreign Key relationships using `department_id` and `location_id` to link the `Employees` table with the `Departments` and `Location` tables, respectively.
 
+```sql
 CREATE TABLE Employees (
     employee_id INT PRIMARY KEY,
     employee_name VARCHAR(50) NOT NULL,
@@ -124,7 +112,7 @@ CREATE TABLE Employees (
         REFERENCES Location(location_id),
     salary DECIMAL(10,2)
 );
-
+```
 **Verification:**
 - Used the `SHOW TABLES` command to verify the creation of all three tables.
 - Used the `DESC` command to inspect the structure of each table.
@@ -136,8 +124,10 @@ The ALTER TABLE command is used to modify the structure of an existing table, su
 ⦿ Add a new column named "email" to the Employees table to store employee email addresses.
 - **Adding a Column:** Used the `ALTER TABLE` command with the `ADD COLUMN` clause to add a new column named `email` to the `Employees` table. Defined it as `VARCHAR(100)` to store email addresses and applied the `UNIQUE` constraint to prevent duplicate email values.
 
+```sql
 ALTER TABLE Employees
 ADD COLUMN email VARCHAR(100) UNIQUE;
+```
 
 Explanation:
 - ALTER TABLE – Modifies the structure of an existing table.
@@ -150,8 +140,10 @@ Explanation:
 ⦿ Modify the data type of the "designation" column in the Employees table to support a wider range of values.
 - **Modifying a Column:** Used the `ALTER TABLE` command with the `MODIFY COLUMN` clause to change the data type of the `designation` column to `VARCHAR(200)`, allowing longer designation values to be stored.
 
+```sql
 ALTER TABLE Employees
 MODIFY COLUMN designation VARCHAR(200);
+```
 
 Explanation:
 - ALTER TABLE – Modifies the structure of an existing table.
@@ -163,9 +155,10 @@ Explanation:
 ⦿ Drop the “age” column from the Employees table.
 - **Dropping a Column:** Used the `ALTER TABLE` command with the `DROP COLUMN` clause to remove the `age` column from the `Employees` table.
 
+```sql
 ALTER TABLE Employees
 DROP COLUMN age;
-
+```
 Explanation :
 - ALTER TABLE – Modifies the structure of an existing table.
 - Employees – Specifies the table to be modified.
@@ -175,8 +168,10 @@ Explanation :
 ⦿ Rename the “hire_date” column to “date_of_joining”.
 - **Renaming a Column:** Used the `ALTER TABLE` command with the `RENAME COLUMN` clause to rename the `hire_date` column to `date_of_joining` in the `Employees` table.
 
+```sql
 ALTER TABLE Employees
 RENAME COLUMN hire_date TO date_of_joining;
+```
 
 Explanation :
 - ALTER TABLE – Modifies the structure of an existing table.
@@ -190,29 +185,37 @@ The RENAME TABLE command is used to change the name of an existing table without
 
 #### 4.3.1 Rename Departments to Departments_Info
 
+```sql 
 RENAME TABLE Departments TO Departments_Info;
+```
 
 Explanation:
 - RENAME TABLE – Changes the name of an existing table.
 - Departments – Specifies the existing table name.
 - TO Departments_Info – Assigns the new table name.
 
-#### 4.3.2 Rename Location to Location
+#### 4.3.2 Rename Location to Locations
+
+```sql 
 RENAME TABLE Location TO Locations;
+```
 
 Explanation:
 - RENAME TABLE – Renames an existing table.
 - Location – Specifies the existing table name.
 - TO Locations – Assigns the new table name.
 
-  ### 4.4) Table Truncation (TRUNCATE)
-  
-The TRUNCATE command is used to remove all records from an existing table while retaining its table structure, including its columns and constraints.
-Used the `TRUNCATE TABLE` command to remove all records from the `Employees` table while retaining its structure, including columns and constraints.
+    
+### 4.4) Table Truncation (TRUNCATE)
+The `TRUNCATE TABLE` command is used to remove all records from an existing table while retaining its structure, including columns and constraints. Used the command to remove all records from the `Employees` table.
 
+```sql
 TRUNCATE TABLE Employees;
-- TRUNCATE TABLE – Removes all records from the specified table.
-- Employees – Specifies the table from which all records are removed.
+```
+
+**Explanation:**
+- `TRUNCATE TABLE` – Removes all records from the specified table.
+- `Employees` – Specifies the table from which all records are removed.
 
 **Verification:** Used the `SELECT * FROM Employees` statement to verify that the table contains no records after truncation.
 
@@ -220,16 +223,22 @@ TRUNCATE TABLE Employees;
 DROP Command:
 
 The DROP command is used to permanently delete database objects, such as tables and databases, including their structures and stored data.
-4.5.1. Drop the Employees table
+#### 4.5.1. Drop the Employees table
 
+
+```sql 
 DROP TABLE Employees;
+```
 
 Explanation:
 - DROP TABLE – Permanently deletes an existing table.
 - Employees – Specifies the table to be deleted.
 
-4.5.2. Drop the employee database
+#### 4.5.2. Drop the employee database
+
+```sql
 DROP DATABASE employee;
+```
 
 Explanation:
 - DROP DATABASE – Permanently deletes an existing database along with all its tables and objects.
@@ -238,21 +247,20 @@ Explanation:
 ## 5. Constraints
 ### 5.1 Database Recreation
 
-Used the `DROP DATABASE IF EXISTS` command to delete the existing `employee` database, if present, and recreated it using the `CREATE DATABASE` command.
-Used the `USE` command to select the newly created database before creating the tables with the required constraints.
+Used the `DROP DATABASE IF EXISTS` command to delete the existing `employee` database, if present. Recreated the database using the `CREATE DATABASE` command and selected it using the `USE` command before creating tables with the required constraints.
 
-**Verification:** Used `SHOW DATABASES` to verify the database creation.
-
+```sql
 DROP DATABASE IF EXISTS employee;
 CREATE DATABASE employee;
 USE employee;
+```
 
-Explanation:
-- DROP DATABASE IF EXISTS – Deletes the database only if it already exists, avoiding an error if it is not found.
-- CREATE DATABASE – Creates a new database named employee.
-- USE – Selects the newly created database for subsequent SQL operations.
+**Explanation:**
+- `DROP DATABASE IF EXISTS` – Deletes the database only if it already exists, avoiding an error if it is not found.
+- `CREATE DATABASE` – Creates a new database named `employee`.
+- `USE` – Selects the newly created database for subsequent SQL operations.
 
-Dropped the existing `employee` database, if present, and recreated it using the `CREATE DATABASE` command. Selected the newly created database using the `USE` command before creating the tables with the required constraints.
+**Verification:** Used the `SHOW DATABASES` command to verify the creation of the `employee` database.
 
 ### 5.2 Departments Table
 
@@ -262,10 +270,12 @@ Created the `Departments` table with the following constraints:
 - **NOT NULL:** Applied to `department_name` to prevent NULL values.
 - **UNIQUE:** Applied to `department_name` to prevent duplicate department names.
 
+```sql
 CREATE TABLE Departments (
     department_id INT PRIMARY KEY,
     department_name VARCHAR(100) NOT NULL UNIQUE
 );
+```
 
 ### 5.3 Location Table
 
@@ -276,10 +286,12 @@ Created the `Location` table with the following constraints:
 - **NOT NULL:** Applied to `location` to prevent NULL values.
 - **UNIQUE:** Applied to `location` to prevent duplicate location entries.
 
+```sql
 CREATE TABLE Location (
     location_id INT PRIMARY KEY AUTO_INCREMENT,
     location VARCHAR(30) NOT NULL UNIQUE
 );
+```
 
 ### 5.4 Employees Table
 
@@ -292,7 +304,8 @@ Created the `Employees` table with the following constraints:
 - **DEFAULT:** Applied to `hire_date` to automatically assign the current date when no date is specified.
 - **FOREIGN KEY:** Applied to `department_id` to establish a relationship with the `Departments` table.
 - **FOREIGN KEY:** Applied to `location_id` to establish a relationship with the `Location` table.
-
+  
+```sql
 CREATE TABLE Employees (
     employee_id INT PRIMARY KEY,
     employee_name VARCHAR(50) NOT NULL,
@@ -308,10 +321,12 @@ CREATE TABLE Employees (
     FOREIGN KEY (location_id)
         REFERENCES Location(location_id)
 );
+```
 
 **Verification:** Used the `DESC` command to inspect the table structures and verify the constraints applied.
+Used the SHOW CREATE TABLE Employees command to verify the table definition and the constraints applied.
 
-## 7. Key Learnings
+## 6. Key Learnings
 
 - Understanding SQL and MySQL fundamentals.
 - Working with DDL commands to manage database structures.
