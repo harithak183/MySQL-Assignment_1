@@ -61,8 +61,18 @@ The assignment uses an Employee Database consisting of three tables:
 ## 4. DDL Commands
 
 ### 4.1) Table Creation (CREATE)
+Created a database named `employee` and selected it using the `USE` command. 
 
-Created a database named `employee` and selected it using the `USE` command. Created the following three tables based on the Employee Database schema:
+```sql
+CREATE DATABASE employee;
+USE employee;
+```
+
+**Explanation:**
+- `CREATE DATABASE` – Creates a new database named `employee`.
+- `USE` – Selects the database for subsequent SQL operations.
+
+Created the following three tables based on the Employee Database schema:
 
 **1. Departments Table**
 - Created the `Departments` table to store department-related information.
@@ -323,8 +333,9 @@ CREATE TABLE Employees (
 );
 ```
 
-**Verification:** Used the `DESC` command to inspect the table structures and verify the constraints applied.
-Used the SHOW CREATE TABLE Employees command to verify the table definition and the constraints applied.
+**Verification:**
+- Used the `DESC Employees` command to inspect the structure of the `Employees` table, including its columns, data types, and key information.
+- Used the `SHOW CREATE TABLE Employees` command to verify the complete table definition and the constraints applied.
 
 ## 6. Key Learnings
 
