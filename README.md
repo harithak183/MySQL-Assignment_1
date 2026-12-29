@@ -175,7 +175,7 @@ The RENAME TABLE command is used to change the name of an existing table without
 
 RENAME TABLE Departments TO Departments_Info;
 
-explanation:
+Explanation:
 - RENAME TABLE – Changes the name of an existing table.
 - Departments – Specifies the existing table name.
 - TO Departments_Info – Assigns the new table name.
@@ -184,8 +184,60 @@ explanation:
 ⦿ Rename the "Location" table to "Locations".
 RENAME TABLE Location TO Locations;
 
-explanation:
+Explanation:
 - RENAME TABLE – Renames an existing table.
 - Location – Specifies the existing table name.
 - TO Locations – Assigns the new table name.
+
+  ### 4) Table Truncation (TRUNCATE)
   
+The TRUNCATE command is used to remove all records from an existing table while retaining its table structure, including its columns and constraints.
+Used the `TRUNCATE TABLE` command to remove all records from the `Employees` table while retaining its structure, including columns and constraints.
+
+TRUNCATE TABLE Employees;
+- TRUNCATE TABLE – Removes all records from the specified table.
+- Employees – Specifies the table from which all records are removed.
+
+**Verification:** Used the `SELECT * FROM Employees` statement to verify that the table contains no records after truncation.
+
+5. Database & Table Dropping (DROP)
+DROP Command:
+
+The DROP command is used to permanently delete database objects, such as tables and databases, including their structures and stored data.
+5.1. Drop the Employees table
+
+DROP TABLE Employees;
+
+Explanation:
+- DROP TABLE – Permanently deletes an existing table.
+- Employees – Specifies the table to be deleted.
+
+5.2. Drop the employee database
+DROP DATABASE employee;
+
+Explanation:
+- DROP DATABASE – Permanently deletes an existing database along with all its tables and objects.
+- employee – Specifies the database to be deleted.
+
+### v) Database & Table Dropping (DROP)
+Used the `DROP` command to permanently delete database objects.
+- **Table Dropping:** Used `DROP TABLE` to permanently delete the `Employees` table, including its structure and stored data.
+- **Database Dropping:** Used `DROP DATABASE` to permanently delete the `employee` database along with its tables and other objects.
+**Verification:** Used the `SHOW DATABASES` and `SHOW TABLES` commands to verify the deletion.
+
+## 6 Constraints:
+### 6.1. Database Recreation
+
+Used the `DROP DATABASE IF EXISTS` command to delete the existing `employee` database, if present, and recreated it using the `CREATE DATABASE` command.
+Used the `USE` command to select the newly created database before creating the tables with the required constraints.
+
+**Verification:** Used `SHOW DATABASES` to verify the database creation.
+
+DROP DATABASE IF EXISTS employee;
+CREATE DATABASE employee;
+USE employee;
+
+Explanation:
+- DROP DATABASE IF EXISTS – Deletes the database only if it already exists, avoiding an error if it is not found.
+- CREATE DATABASE – Creates a new database named employee.
+- USE – Selects the newly created database for subsequent SQL operations.
