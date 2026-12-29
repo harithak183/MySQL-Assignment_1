@@ -241,3 +241,36 @@ Explanation:
 - DROP DATABASE IF EXISTS – Deletes the database only if it already exists, avoiding an error if it is not found.
 - CREATE DATABASE – Creates a new database named employee.
 - USE – Selects the newly created database for subsequent SQL operations.
+
+Dropped the existing `employee` database, if present, and recreated it using the `CREATE DATABASE` command. Selected the newly created database using the `USE` command before creating the tables with the required constraints.
+
+### i) Departments Table
+
+Created the `Departments` table with the following constraints:
+
+- **PRIMARY KEY:** Applied to `department_id` to uniquely identify each department.
+- **NOT NULL:** Applied to `department_name` to prevent NULL values.
+- **UNIQUE:** Applied to `department_name` to prevent duplicate department names.
+
+### ii) Location Table
+
+Created the `Location` table with the following constraints:
+
+- **PRIMARY KEY:** Applied to `location_id` to uniquely identify each location.
+- **AUTO_INCREMENT:** Applied to `location_id` to automatically generate sequential unique identifiers.
+- **NOT NULL:** Applied to `location` to prevent NULL values.
+- **UNIQUE:** Applied to `location` to prevent duplicate location entries.
+
+### iii) Employees Table
+
+Created the `Employees` table with the following constraints:
+
+- **PRIMARY KEY:** Applied to `employee_id` to uniquely identify each employee.
+- **NOT NULL:** Applied to `employee_name` to ensure that employee names are provided.
+- **ENUM:** Applied to `gender` to restrict the accepted values to 'M' or 'F'.
+- **CHECK:** Applied to `age` to ensure that employee age is 18 or above.
+- **DEFAULT:** Applied to `hire_date` to automatically assign the current date when no date is specified.
+- **FOREIGN KEY:** Applied to `department_id` to establish a relationship with the `Departments` table.
+- **FOREIGN KEY:** Applied to `location_id` to establish a relationship with the `Location` table.
+
+**Verification:** Used the `DESC` command to inspect the table structures and verify the constraints applied.
