@@ -128,7 +128,7 @@ CREATE TABLE Employees (
 - Used the `DESC` command to inspect the structure of each table.
 
 
-## 4.2. Table Alteration (ALTER):
+### 4.2 Table Alteration (ALTER)
 The ALTER TABLE command is used to modify the structure of an existing table, such as adding, modifying, dropping, or renaming columns without deleting the table or its existing records.
 
 ⦿ Add a new column named "email" to the Employees table to store employee email addresses.
@@ -190,7 +190,7 @@ Explanation :
 - hire_date – Specifies the existing column name.
 - TO date_of_joining – Assigns the new column name.
 
-### 4.3. Table Renaming (RENAME)
+### 4.3 Table Renaming (RENAME)
 The RENAME TABLE command is used to change the name of an existing table without changing its structure or stored data.
 
 #### 4.3.1 Rename Departments to Departments_Info
@@ -214,7 +214,6 @@ Explanation:
 - RENAME TABLE – Renames an existing table.
 - Location – Specifies the existing table name.
 - TO Locations – Assigns the new table name.
-
     
 ### 4.4) Table Truncation (TRUNCATE)
 The `TRUNCATE TABLE` command is used to remove all records from an existing table while retaining its structure, including columns and constraints. Used the command to remove all records from the `Employees` table.
@@ -229,12 +228,10 @@ TRUNCATE TABLE Employees;
 
 **Verification:** Used the `SELECT * FROM Employees` statement to verify that the table contains no records after truncation.
 
-### 4.5). Database & Table Dropping (DROP)
+### 4.5 Database and Table Dropping (DROP)
 DROP Command:
-
 The DROP command is used to permanently delete database objects, such as tables and databases, including their structures and stored data.
 #### 4.5.1. Drop the Employees table
-
 
 ```sql 
 DROP TABLE Employees;
