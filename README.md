@@ -301,6 +301,7 @@ CREATE TABLE Location (
 Created the `Employees` table with the following constraints:
 
 - **PRIMARY KEY:** Applied to `employee_id` to uniquely identify each employee.
+- **AUTO_INCREMENT:** Applied to `employee_id` to automatically generate a unique sequential value whenever a new employee record is inserted.
 - **NOT NULL:** Applied to `employee_name` to ensure that employee names are provided.
 - **ENUM:** Applied to `gender` to restrict the accepted values to 'M' or 'F'.
 - **CHECK:** Applied to `age` to ensure that employee age is 18 or above.
