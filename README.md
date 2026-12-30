@@ -313,7 +313,7 @@ CREATE TABLE Employees (
     employee_id INT PRIMARY KEY,
     employee_name VARCHAR(50) NOT NULL,
     gender CHAR(1),
-    CHECK (gender IN ('M', 'F'));,
+    CHECK (gender IN ('M', 'F')),
     age INT CHECK (age >= 18),
     hire_date DATE DEFAULT (CURRENT_DATE),
     designation VARCHAR(100),
